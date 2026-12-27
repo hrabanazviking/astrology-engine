@@ -89,10 +89,31 @@ def apply_reductions(bavs: dict[str, list[int]],
     from all three signs. Ekadhipatya: for each same-lord pair with
     bindus in both signs and no planet in either, subtract the
     smaller from the larger. Returns reduced BAVs and reduced SAV.
+
+    All seven planetary rows must be present, with 12 nonnegative
+    integer bindu counts each. Invalid rows raise ValueError before
+    any reduction; input rows are never modified.
     """
-    reduced = {}
+    missing = [planet for planet in _PLANETS if planet not in bavs]
+    if missing:
+        raise ValueError(f"Missing BAV planet rows: {', '.join(missing)}")
+
+    validated: dict[str, list[int]] = {}
     for planet, row in bavs.items():
-        row = list(row)
+        try:
+            copied = list(row)
+        except TypeError as exc:
+            raise ValueError(f"BAV row for {planet} must contain 12 integer counts") from exc
+        if len(copied) != 12:
+            raise ValueError(f"BAV row for {planet} must contain 12 counts; got {len(copied)}")
+        for index, count in enumerate(copied):
+            if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+                raise ValueError(f"BAV row for {planet}, sign {index + 1}: "
+                                 "expected a nonnegative integer count")
+        validated[planet] = copied
+
+    reduced = {}
+    for planet, row in validated.items():
         for triad in _TRIKONA_GROUPS:
             minimum = min(row[i] for i in triad)
             for i in triad:

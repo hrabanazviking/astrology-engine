@@ -84,3 +84,53 @@ def test_reductions_present_in_compute():
         zodiac="sidereal", house_system="whole-sign"))
     assert "sarvashtakavarga_reduced" in report
     assert report["reduced_total"] < 337
+
+
+
+@pytest.mark.parametrize("bad_row", [
+    [0] * 11,
+    [0] * 13,
+    [-1] + [0] * 11,
+    [1.5] + [0] * 11,
+    ["1"] + [0] * 11,
+    [True] + [0] * 11,
+    None,
+])
+def test_apply_reductions_rejects_invalid_rows(bad_row):
+    from copy import deepcopy
+    from astroengine.ashtakavarga import apply_reductions
+
+    bavs = bhinna(RAMAN_SIGNS, RAMAN_LAGNA)["bhinna"]
+    bavs["Saturn"] = bad_row
+    before = deepcopy(bavs)
+    with pytest.raises(ValueError, match="Saturn"):
+        apply_reductions(bavs, set(RAMAN_SIGNS.values()) | {RAMAN_LAGNA})
+    assert bavs == before
+
+
+def test_apply_reductions_rejects_missing_planet():
+    from astroengine.ashtakavarga import apply_reductions
+
+    bavs = bhinna(RAMAN_SIGNS, RAMAN_LAGNA)["bhinna"]
+    del bavs["Moon"]
+    with pytest.raises(ValueError, match="Moon"):
+        apply_reductions(bavs, set())
+
+
+def test_apply_reductions_preserves_input_and_valid_results():
+    from copy import deepcopy
+    from astroengine.ashtakavarga import apply_reductions
+
+    bavs = bhinna(RAMAN_SIGNS, RAMAN_LAGNA)["bhinna"]
+    before = deepcopy(bavs)
+    occupied = set(RAMAN_SIGNS.values()) | {RAMAN_LAGNA}
+    result = apply_reductions(bavs, occupied)
+    assert bavs == before
+    assert result["bhinna_reduced"]["Sun"] == [1, 3, 2, 0, 0, 4, 0, 1, 0, 0, 2, 0]
+    assert result["sarvashtakavarga_reduced"] == [
+        sum(row[i] for row in result["bhinna_reduced"].values())
+        for i in range(12)
+    ]
+    assert result["reduced_total"] == sum(result["sarvashtakavarga_reduced"])
+    result["bhinna_reduced"]["Sun"][0] = -1
+    assert bavs == before
