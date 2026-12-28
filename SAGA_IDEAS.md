@@ -190,3 +190,17 @@ Default branch `main` at [`eb2d48c481d6`](https://github.com/hrabanazviking/astr
 8. In partitions.uniform_partition, validate that count is a positive integer and span/origin are finite with positive span before boundary allocation; test fractional count, invalid span and ordinary partition.
 9. In partitions.uniform_partition, guard against indistinguishable adjacent boundaries when origin magnitude exceeds the representable resolution of the interval; test an ordinary partition and one whose neighboring boundaries collapse.
 10. In draconic.draconic_chart, make rounding canonical at the circular endpoint, emitting zero rather than a display value of 360 degrees; test a longitude within half a displayed millidegree of the wrap.
+
+## 2026-12-28
+
+Default branch `main` at [`f33f80bc9957`](https://github.com/hrabanazviking/astrology-engine/tree/f33f80bc99572372686017e531232b65d21e87ef); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: astroengine/houses.py, legacy_astronomy.py; prior proposals reviewed.
+
+1. In astroengine/houses.py _codes, validate each configured Swiss system code as exactly one ASCII byte with a typed CalculationError before ephemeris calls; test a multibyte, multi-character and valid code in stub rule data.
+2. In astroengine/houses.py _codes, require the supported SYSTEMS set to match the rule catalog's implemented entries through a conformance test; remove one required key in a fixture and verify the advertised system fails validation explicitly.
+3. In astroengine/legacy_astronomy.py LegacyPositions.__init__, detach nested positions, unavailable and provenance mappings from the input snapshot so library consumers cannot modify caller-owned records; test nested mutation isolation.
+4. In astroengine/legacy_astronomy.py legacy_positions, check the complete required-body set and report the missing north node as a domain error instead of indexing a missing key; stub an incomplete response and complete one.
+5. In legacy_astronomy.py legacy_positions, derive the south-node latitude and sign fields via a common position serializer rather than separately computing sign/minute display; fixture a north longitude at a sign boundary and verify the derived south node's fields are internally consistent.
+
+Limitations: Static source review only; no tests run or repository changes.
