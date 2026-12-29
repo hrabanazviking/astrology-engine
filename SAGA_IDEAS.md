@@ -204,3 +204,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: astroen
 5. In legacy_astronomy.py legacy_positions, derive the south-node latitude and sign fields via a common position serializer rather than separately computing sign/minute display; fixture a north longitude at a sign boundary and verify the derived south node's fields are internally consistent.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+## 2026-12-29
+
+Default branch `main` at [`03747f38bf36`](https://github.com/hrabanazviking/astrology-engine/tree/03747f38bf3675b133a5388f8420368d76dcd080); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: astroengine/ephemeris.py calculate, houses_at_jd, equatorial_positions and positions_at_jd..
+
+1. In astroengine/ephemeris.py _houses, enforce exactly 12 finite cusps and finite required angle values just as houses_at_jd does; test malformed stub house return, ensuring calculate never emits an invalid chart.
+2. In houses_at_jd, validate the minimum required angle count before accessing angles[1]; test a finite one-angle stub and a normal Swiss response.
+3. In calculate, validate that UTC is timezone-aware and actually normalize it to UTC or reject a nonzero offset before computing Julian day; check equivalent UTC and offset timestamps.
+4. In equatorial_positions, apply the same finite-coordinate and negative-backend-flags checks used in _body; stub an invalid RA and an invalid returned flag separately.
+5. In equatorial_positions, validate requested ephemeris path as an existing directory before setting it, matching calculate; stub a nonexistent path and a valid temp directory.
+6. In positions_at_jd, detect overlap between required and optional registry names before calling Swiss so an optional alias cannot overwrite a required position; test a duplicate name and disjoint registries.
+7. In positions_at_jd, handle optional _body CalculationError separately from required errors, reporting unavailable optional invalid coordinates in the result; check one invalid optional and one valid required body.
+8. In calculate, guard ayanamsa result finiteness before publishing provenance; stub an unavailable sidereal value and tropical mode.
+9. In solar_day_events, validate the rule sequence includes exactly the promised rise/set sequence and structurally matches result labels instead of indexing a short list; test an incomplete rule fixture.
+10. In equatorial_positions, normalize computed Greenwich sidereal degrees to a canonical circular interval and assert finiteness; check near-wrap and invalid synthetic results.
+
+Limitations: Static source review only; no tests run or repository changes.
