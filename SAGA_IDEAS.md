@@ -223,3 +223,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: astroen
 10. In equatorial_positions, normalize computed Greenwich sidereal degrees to a canonical circular interval and assert finiteness; check near-wrap and invalid synthetic results.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+
+## 2026-12-30
+
+Default branch `main` at [`1bbf97b94d6d`](https://github.com/hrabanazviking/astrology-engine/tree/1bbf97b94d6de8ef696a865573c5b69313840073); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: astroengine/aspects.py, rules.py, models.py, houses.py; cumulative ledger; second sample: astroengine/profections.py
+
+1. **astroengine/aspects.py signed_arc** — Normalize each operand before subtraction and explicitly reject nonfinite inputs
+   - Payoff: Avoids overflow or undefined arcs with extreme finite longitude inputs
+   - Check: Compare signed arcs of huge values and normalized equivalents.
+2. **astroengine/aspects.py cross_aspects** — Reject duplicate entries in relationship_bodies and duplicate configured aspect names in rule-validation stage
+   - Payoff: Prevents duplicate aspect hits from malformed catalog input
+   - Check: Synthetic rule fixture duplicates one body and one aspect.
+3. **astroengine/aspects.py cross_aspects** — Validate orb and angle metadata as finite, nonnegative and within geometric bounds before scanning
+   - Payoff: Prevents unusable rules from silently suppressing results
+   - Check: Stub negative orb, angle beyond 180, and valid endpoints.
+4. **astroengine/aspects.py cross_aspects** — Cache normalized longitudes once per present body per chart before the nested loops
+   - Payoff: Reduces repeated conversions and centralizes coordinate validity
+   - Check: Compare output and normalization-call counts with a fixed fixture.
+5. **astroengine/rules.py load_rules** — Attach resource provenance (repository data or installed package) to a diagnostic accessor without changing returned rule mappings
+   - Payoff: Helps explain differing installed and development calculations
+   - Check: Fixture both resource routes with distinct model identifiers.
+6. **astroengine/rules.py load_rules** — Reject a decoded nonmapping top-level rule resource with resource-name context
+   - Payoff: Makes corrupted rule errors actionable
+   - Check: Fixture valid object and valid JSON array.
+7. **astroengine/models.py ChartRequest** — Provide named constructor for explicitly unknown birth time rather than conflating omission and empty string
+   - Payoff: Clarifies optional time semantics
+   - Check: Compare None, empty and valid time request validation.
+8. **astroengine/profections.py _parse** — Require an actual string and standardize TypeError into CalculationError
+   - Payoff: Keeps wrong-typed dates inside the published calculation boundary
+   - Check: Check None, numerical date and valid ISO date.
+9. **astroengine/profections.py essential_dignity** — Precompute opposite domicile sign lookup rather than repeatedly finding sign indices while scanning rulers
+   - Payoff: Simplifies auditable rule mapping and avoids repeated index lookups
+   - Check: Compare the full planet-by-sign result grid before and after.
+10. **astroengine/profections.py profection** — Return explicit age-cycle number alongside the existing profected house as optional metadata
+   - Payoff: Disambiguates the same house at ages separated by twelve years
+   - Check: Compare ages 0,12,24 with same house and different cycle.
+
+Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
+
