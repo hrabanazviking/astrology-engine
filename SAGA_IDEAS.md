@@ -264,3 +264,28 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: astroen
 
 Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`fc01bb2e0a5c`](https://github.com/hrabanazviking/astrology-engine/tree/fc01bb2e0a5cb4715acf9ae5e11cb6ac6b544236); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **astroengine/ephemeris.py zodiac_position** — Accept only finite numeric longitude, reject bool explicitly
+   - Payoff: Consistent domain errors rather than conversion failures
+   - Check: Fixtures NaN, bool and 360 degrees.
+2. **astroengine/ephemeris.py positions_at_jd** — Include configured rule revision in returned provenance
+   - Payoff: Trace calculations to exact registry metadata
+   - Check: Compare two mocked rule revisions.
+3. **astroengine/ephemeris.py calculate** — Add explicit derived-from marker for South Node
+   - Payoff: Distinguishes derived position from an independently sampled body
+   - Check: Check node relation and source attribution.
+4. **astroengine/ephemeris.py equatorial_positions** — Apply finite-result validation consistently to coordinate and sidereal-time outputs
+   - Payoff: Avoid invalid geolocation snapshot values
+   - Check: Stub finite and nonfinite Swiss outputs.
+5. **astroengine/ephemeris.py _body** — Check expected coordinate tuple length before accessing components
+   - Payoff: Provides descriptive error if backend contract changes
+   - Check: Mock shortened and correct return tuples.
+
+Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
