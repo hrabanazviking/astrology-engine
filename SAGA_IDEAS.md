@@ -289,3 +289,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Mock shortened and correct return tuples.
 
 Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`cf5a2a541d92`](https://github.com/hrabanazviking/astrology-engine/tree/cf5a2a541d9219fb56a8e715604089c5f8625705); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **astroengine/aspects.py cross_aspects** — Preselect relationship bodies: Build filtered name lists once before cross product
+   - Payoff: Reduces repeated membership checks for partial charts
+   - Check: Compare full and sparse chart output ordering..
+2. **astroengine/aspects.py cross_aspects** — Distinguish orb ties: Document and test deterministic tie ordering for equal orbs
+   - Payoff: Makes output stable for exact symmetrical configurations
+   - Check: Swap input insertion orders and assert same results..
+3. **astroengine/aspects.py cross_aspects** — Motion status reason: Add optional reason explaining uncomputed cross-chart motion status
+   - Payoff: Prevents consumers interpreting null as no motion
+   - Check: Compare static cross-chart output and a supported motion result..
+4. **astroengine/profections.py profection** — Birth anniversary metadata: Return next annual boundary date under documented anniversary convention
+   - Payoff: Helps calendar displays schedule reevaluation
+   - Check: Check birthday, day before, and year crossing with explicit calendar policy..
+5. **astroengine/profections.py profection** — Time-lord rationale: Return the domicile sign used to select time lord as explicit rule metadata
+   - Payoff: Makes selection audit independent of inferred downstream dignity
+   - Check: Check two consecutive annual profections..
+6. **astroengine/models.py EphemerisRequest** — Frame-aware request representation: Provide a documented serializable request representation carrying frame and backend configuration as distinct fields
+   - Payoff: Supports reproducible batch receipts
+   - Check: Round-trip two requests differing only in ayanamsa..
+7. **astroengine/runic.py half_month_rune** — Time-sensitive upcoming boundary: Represent next boundary date and local clock separately rather than always advancing same-date start to next year
+   - Payoff: Preserves same-day before-start transition meaning
+   - Check: Check fixture on boundary date one minute before and after start..
+8. **astroengine/runic.py half_month_rune** — Corpus order contract: Report explicit rule version for current runic calendar lookup
+   - Payoff: Lets applications distinguish corpus revisions
+   - Check: Compare two synthetic corpus snapshots..
+9. **astroengine/vedic.py compute_vedic** — Partial houses status: Return explicit house-availability reason alongside a null lagna
+   - Payoff: Clarifies that missing birth time does not invalidate graha positions
+   - Check: Compare chart with unavailable houses and a timed chart..
+10. **astroengine/vedic.py compute_vedic** — Reuse immutable lookup: Pass one resolved Vedic rule snapshot through all nakshatra lookups
+   - Payoff: Keeps one D1 response coherent and avoids repeated resource reads
+   - Check: Mock rule loader count for multi-body chart and compare outputs..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
