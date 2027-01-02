@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "solver": {
+    "time_tolerance_seconds": 0.1,
+    "angular_tolerance": 1e-07,
+    "speed_tolerance": 1e-08,
+    "max_iterations": 80,
+    "maximum_step_days": 0.25,
+    "max_speed": 64.0,
+    "max_acceleration": 64.0,
+    "max_jerk": 64.0,
+    "motion_slack": 1e-06,
+    "maximum_arc": 90.0
+  },
+  "envelope_status": "Declared conservative numerical assumptions, checked at samples; not independently certified all-epoch bounds",
+  "window_convention": "Half-open [start,end); date-only means UTC midnight; timestamps require explicit offsets",
+  "return_anniversary_half_window_days": 183,
+  "return_year_convention": "Nearest proven Sun crossing to the target-year local Gregorian birthday at noon; February 29 uses February 28 if absent",
+  "aliases": {
+    "N.Node": "North Node",
+    "S.Node": "South Node"
+  },
+  "node_offsets": {
+    "North Node": 0,
+    "South Node": 180
+  },
+  "angle_targets": [
+    "Asc",
+    "MC"
+  ],
+  "aspects": [
+    {
+      "name": "Conjunction",
+      "angle": 0,
+      "glyph": "☌",
+      "quality": "fusion"
+    },
+    {
+      "name": "Opposition",
+      "angle": 180,
+      "glyph": "☍",
+      "quality": "polarity"
+    },
+    {
+      "name": "Trine",
+      "angle": 120,
+      "glyph": "△",
+      "quality": "harmony"
+    },
+    {
+      "name": "Square",
+      "angle": 90,
+      "glyph": "□",
+      "quality": "tension"
+    },
+    {
+      "name": "Sextile",
+      "angle": 60,
+      "glyph": "⚹",
+      "quality": "opportunity"
+    }
+  ],
+  "sources": [
+    "https://www.astro.com/swisseph/swephprg.htm"
+  ]
+}

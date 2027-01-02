@@ -57,4 +57,4 @@ def test_unsupported_tool_and_tool_cli():
     result = subprocess.run([sys.executable, '-m', 'astroengine', 'tools'],
                             capture_output=True, text=True, encoding='utf-8')
     assert result.returncode == 0, result.stderr
-    assert len(json.loads(result.stdout)['tools']) == 26  # + the four Gambhira commands (yogas, shadbala, ashtakavarga, jaimini)
+    assert len(json.loads(result.stdout)['tools']) == 28

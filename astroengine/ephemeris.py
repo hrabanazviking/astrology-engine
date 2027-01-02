@@ -2,7 +2,7 @@
 
 import threading
 import math
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +12,27 @@ from .models import CalculationError, ChartRequest, EphemerisRequest
 from .rules import load_rules
 
 _LOCK = threading.RLock()
+
+
+def julian_day_utc(instant: datetime) -> float:
+    """Gregorian UTC supplied as UT, consistent with the chart boundary."""
+    if instant.tzinfo is None or instant.utcoffset() is None:
+        raise CalculationError("Julian-day conversion needs an aware datetime")
+    utc = instant.astimezone(UTC)
+    hour = (utc.hour + utc.minute / 60 + utc.second / 3600
+            + utc.microsecond / 3_600_000_000)
+    return swe.julday(utc.year, utc.month, utc.day, hour)
+
+
+def utc_from_julian_day(jd: float) -> datetime:
+    """Inverse of the declared UTC-as-UT calendar, without a DUT1 correction."""
+    from .inputs import finite_number
+    jd = finite_number(jd, "Julian day")
+    try:
+        year, month, day, hour = swe.revjul(jd, swe.GREG_CAL)
+        return datetime(year, month, day, tzinfo=UTC) + timedelta(hours=hour)
+    except (ValueError, OverflowError) as exc:
+        raise CalculationError("Event instant is outside the supported civil calendar") from exc
 
 
 def zodiac_position(longitude: float) -> dict[str, Any]:

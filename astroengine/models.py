@@ -11,6 +11,15 @@ class CalculationError(ValueError):
     """A request cannot produce a trustworthy calculation."""
 
 
+class BodyUnavailable(CalculationError):
+    """A selected optional body has no ephemeris result, distinct from bad inputs."""
+
+    def __init__(self, body: str, reason: str) -> None:
+        self.body = body
+        self.reason = reason
+        super().__init__(f"Optional body {body} unavailable: {reason}")
+
+
 @dataclass(frozen=True)
 class ChartRequest:
     date: str
@@ -32,4 +41,14 @@ class EphemerisRequest:
     julian_day: float
     zodiac: str = _DEFAULTS["zodiac"]
     ayanamsa: str = _DEFAULTS["ayanamsa"]
+    ephemeris_path: str | None = None
+
+
+@dataclass(frozen=True)
+class EventWindowRequest:
+    start: str
+    end: str
+    zodiac: str = _DEFAULTS["zodiac"]
+    ayanamsa: str = _DEFAULTS["ayanamsa"]
+    node_type: str = _DEFAULTS["node_type"]
     ephemeris_path: str | None = None

@@ -9,6 +9,18 @@ from .models import CalculationError, ChartRequest
 from .rules import load_rules
 
 
+def finite_number(value: float, label: str) -> float:
+    try:
+        if isinstance(value, bool) or not isinstance(value, (float, int)):
+            raise ValueError
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError
+    except (ValueError, OverflowError) as exc:
+        raise CalculationError(f"{label} must be a finite number") from exc
+    return number
+
+
 def validate_coordinates(latitude: float, longitude: float) -> None:
     for value, limit, label in ((latitude, 90, "latitude"),
                                 (longitude, 180, "longitude")):

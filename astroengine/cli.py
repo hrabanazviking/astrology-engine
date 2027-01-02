@@ -7,7 +7,7 @@ import sys
 from dataclasses import fields
 from typing import Any
 
-from .models import CalculationError, ChartRequest
+from .models import CalculationError, ChartRequest, EventWindowRequest
 from .rules import load_rules
 from .service import capabilities, compute_chart
 
@@ -93,6 +93,27 @@ def _add_save_arguments(parser: argparse.ArgumentParser) -> None:
                         help="Chart library directory (default ~/.astroengine/charts)")
 
 
+def _register_events(subparsers: Any) -> None:
+    from .events import body_catalog, compute_events, compute_solar_return
+    events = subparsers.add_parser('events', help='Bounded longitude crossings and stationary contacts as JSON')
+    events.add_argument('--start', required=True, help='UTC date or ISO timestamp with explicit offset')
+    events.add_argument('--end', required=True, help='Exclusive UTC date or explicit-offset timestamp')
+    events.add_argument('--body', choices=body_catalog(), required=True)
+    events.add_argument('--longitude', type=float, required=True, help='Target ecliptic degrees in the selected frame')
+    profiles = load_rules('profiles.json')
+    events.add_argument('--zodiac', choices=('tropical', 'sidereal'), default=profiles['defaults']['zodiac'])
+    events.add_argument('--ayanamsa', choices=profiles['ayanamsas'], default=profiles['defaults']['ayanamsa'])
+    events.add_argument('--node-type', choices=profiles['nodes'], default=profiles['defaults']['node_type'])
+    events.add_argument('--ephemeris-path')
+    events.set_defaults(modern_handler=lambda args: compute_events(
+        EventWindowRequest(args.start, args.end, args.zodiac, args.ayanamsa,
+                            args.node_type, args.ephemeris_path), args.body, args.longitude))
+    returns = subparsers.add_parser('returns', help='Proven birthday-year solar return at natal coordinates as JSON')
+    add_chart_arguments(returns)
+    returns.add_argument('--year', type=int, required=True)
+    returns.set_defaults(modern_handler=lambda args: compute_solar_return(request_from_args(args), args.year))
+
+
 def register_commands(subparsers: Any) -> None:
     from .western import compute_western
     chart = subparsers.add_parser('chart', help='Reproducible chart as JSON (explicit location/zone)')
@@ -109,6 +130,7 @@ def register_commands(subparsers: Any) -> None:
     _register_jyotisha(subparsers)
     _register_calendars(subparsers)
     _register_comparisons(subparsers)
+    _register_events(subparsers)
     western = subparsers.add_parser('western', help='Annual profection, harmonics and sensitive midpoints')
     _add_save_arguments(western)
     add_chart_arguments(western)

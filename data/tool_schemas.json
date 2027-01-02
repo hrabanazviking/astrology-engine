@@ -2930,6 +2930,208 @@
      }
     }
    }
+  },
+  {
+   "name": "events",
+   "capability_id": "events",
+   "description": "Bounded longitude crossings and labeled stationary contacts",
+   "request_defaults": {},
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "request": {
+      "$ref": "#/$defs/EventWindowRequest"
+     },
+     "body": {
+      "type": "string",
+      "enum": [
+       "Sun",
+       "Moon",
+       "Mercury",
+       "Venus",
+       "Mars",
+       "Jupiter",
+       "Saturn",
+       "Uranus",
+       "Neptune",
+       "Pluto",
+       "North Node",
+       "South Node",
+       "Chiron",
+       "Ceres",
+       "Pallas",
+       "Juno",
+       "Vesta"
+      ]
+     },
+     "longitude": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "request",
+     "body",
+     "longitude"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "EventWindowRequest": {
+      "type": "object",
+      "properties": {
+       "start": {
+        "type": "string",
+        "minLength": 1
+       },
+       "end": {
+        "type": "string",
+        "minLength": 1
+       },
+       "zodiac": {
+        "type": "string",
+        "enum": [
+         "tropical",
+         "sidereal"
+        ]
+       },
+       "ayanamsa": {
+        "type": "string",
+        "enum": [
+         "lahiri",
+         "raman",
+         "krishnamurti",
+         "fagan-bradley"
+        ]
+       },
+       "node_type": {
+        "type": "string",
+        "enum": [
+         "true",
+         "mean"
+        ]
+       },
+       "ephemeris_path": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "start",
+       "end"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  },
+  {
+   "name": "returns",
+   "capability_id": "returns",
+   "description": "Proven Sun return nearest the target-year local birthday, at natal coordinates",
+   "request_defaults": {},
+   "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "request": {
+      "$ref": "#/$defs/ChartRequest"
+     },
+     "year": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+     }
+    },
+    "required": [
+     "request",
+     "year"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "ChartRequest": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string",
+        "format": "date"
+       },
+       "time": {
+        "type": "string",
+        "pattern": "^\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,6})?)?$"
+       },
+       "latitude": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+       },
+       "longitude": {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180
+       },
+       "timezone": {
+        "type": "string",
+        "minLength": 1
+       },
+       "zodiac": {
+        "type": "string",
+        "enum": [
+         "tropical",
+         "sidereal"
+        ],
+        "default": "tropical"
+       },
+       "ayanamsa": {
+        "type": "string",
+        "enum": [
+         "lahiri",
+         "raman",
+         "krishnamurti",
+         "fagan-bradley"
+        ],
+        "default": "lahiri"
+       },
+       "house_system": {
+        "type": "string",
+        "enum": [
+         "placidus",
+         "whole-sign",
+         "equal",
+         "koch",
+         "regiomontanus",
+         "campanus",
+         "porphyry"
+        ],
+        "default": "placidus"
+       },
+       "node_type": {
+        "type": "string",
+        "enum": [
+         "true",
+         "mean"
+        ],
+        "default": "true"
+       },
+       "ephemeris_path": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "date",
+       "latitude",
+       "longitude",
+       "timezone",
+       "time"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
   }
  ]
 }

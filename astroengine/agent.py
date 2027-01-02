@@ -5,7 +5,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from .models import CalculationError, ChartRequest
+from .models import CalculationError, ChartRequest, EventWindowRequest
 from .rules import load_rules
 
 
@@ -41,6 +41,7 @@ def _dispatch(name: str, parameters: dict[str, Any], defaults: dict[str, Any]) -
     from .relationships import compute_relationship
     from .locations import compute_location
     from .western import compute_western
+    from .events import compute_events, compute_solar_return
     if name == 'relationship':
         return compute_relationship(ChartRequest(**parameters['first']), ChartRequest(**parameters['second']))
     if name == 'mantras':
@@ -91,11 +92,15 @@ def _dispatch(name: str, parameters: dict[str, Any], defaults: dict[str, Any]) -
             report['remedies'] = remedies_for(
                 aff, report['computed']['transits']['active'])
         return report
+    if name == 'events':
+        return compute_events(EventWindowRequest(**parameters['request']),
+                              parameters['body'], parameters['longitude'])
     request = ChartRequest(**{**defaults, **parameters['request']})
     options = {key: value for key, value in parameters.items() if key != 'request'}
     services = {'chart': compute_chart, 'vedic': compute_vedic, 'vargas': compute_vargas,
                 'dashas': compute_dashas, 'panchanga': compute_panchanga,
-                'location': compute_location, 'western': compute_western}
+                'location': compute_location, 'western': compute_western,
+                'returns': compute_solar_return}
     return services[name](request, **options)
 
 

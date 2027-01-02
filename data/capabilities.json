@@ -167,6 +167,18 @@
    "status": "available",
    "scope": "Jaimini foundations: Chara karakas, Arudha padas, Chara dasha",
    "evidence": "hand-verified karaka order, Arudha Lagna, and Chara sequence fixtures"
+  },
+  {
+   "id": "events",
+   "status": "available",
+   "scope": "Bounded longitude crossings, half-open explicit UTC windows, labeled stationary contacts; other event methods follow later",
+   "evidence": "Analytic motion/root fixtures and same-library Sun/Moon crossing comparisons; completeness conditional on declared motion envelopes"
+  },
+  {
+   "id": "returns",
+   "status": "available",
+   "scope": "Known-time solar return nearest the target-year local birthday anniversary at natal coordinates",
+   "evidence": "Proven roots, birthday-year/leap/UTC boundaries and CLI/API/tool fixtures; no independent ephemeris accuracy claim"
   }
  ]
 }
